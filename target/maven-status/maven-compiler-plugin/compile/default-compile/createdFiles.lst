@@ -1,0 +1,15 @@
+com\studyroom\controller\TestController.class
+com\studyroom\mapper\UserMapper.class
+com\studyroom\controller\StudyRoomController.class
+com\studyroom\mapper\BookingMapper.class
+com\studyroom\mapper\StudyRoomMapper.class
+com\studyroom\entity\StudyRoom.class
+com\studyroom\entity\Seat.class
+com\studyroom\entity\User.class
+com\studyroom\common\Result.class
+com\studyroom\controller\UserController.class
+com\studyroom\controller\SeatController.class
+com\studyroom\entity\BookingRecord.class
+com\studyroom\StudyRoomApplication.class
+com\studyroom\controller\BookingController.class
+com\studyroom\mapper\SeatMapper.class

@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: study-room-system
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/study_room?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&zeroDateTimeBehavior=convertToNull&useAffectedRows=true
+    username: root
+    password: 123456                  # ← 如果密码包含特殊字符，请用单引号或双引号包起来，例如：'123456!@#'
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+    # HikariCP 连接池常用优化（强烈建议加上，防止连接超时/泄漏）
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 15
+      idle-timeout: 300000          # 5分钟
+      connection-timeout: 30000     # 30秒
+      validation-timeout: 5000      # 5秒
+      max-lifetime: 1800000         # 30分钟
+      connection-test-query: SELECT 1
+
+  redis:
+    host: localhost
+    port: 6379
+    # 如果有密码或其他配置，也可以加在这里
+    # password: your_redis_password
+
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl   # 开发时非常有用，能看到完整 SQL 和参数
+
+  global-config:
+    db-config:
+      id-type: auto
+      # 逻辑删除（如果你的表有 deleted 字段，建议开启）
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+  # 可选：如果你的表都有前缀（如 tb_），可以在这里统一配置
+  # type-aliases-package: com.studyroom.entity
+  # mapper-locations: classpath:mapper/*.xml
